@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnomalyOrbit</title>
+  <script>
+    window.addEventListener('error', function (event) {
+      document.body.innerHTML = '<div style="color: #ff4444; z-index: 99999; position: absolute; top: 0; left: 0; background: #111; padding: 2rem; width: 100vw; height: 100vh; font-family: monospace;"><h2>Critical Initialization Error</h2>' + event.message + '<br><br>' + event.filename + ':' + event.lineno + '</div>';
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      document.body.innerHTML = '<div style="color: #ff4444; z-index: 99999; position: absolute; top: 0; left: 0; background: #111; padding: 2rem; width: 100vw; height: 100vh; font-family: monospace;"><h2>Unhandled Promise Rejection</h2>' + (event.reason ? event.reason.stack || event.reason : "Unknown error") + '</div>';
+    });
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

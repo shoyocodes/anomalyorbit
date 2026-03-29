@@ -1,0 +1,71 @@
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 56px;
+    /* navbar height */
+}
+
+.page-container {
+    padding: var(--space-lg);
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Globe fills only below the navbar */
+.globe-wrapper {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 56px);
+    z-index: 0;
+    background-color: var(--bg-color);
+}
+
+/* Overlay floats above globe but lets clicks pass through to Cesium */
+.globe-overlay {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 56px);
+    padding: var(--space-md);
+    pointer-events: none;
+    /* let clicks go through to globe */
+}
+
+/* Only the actual UI elements inside the overlay capture clicks */
+.globe-overlay>* {
+    pointer-events: auto;
+}
+
+/* The sidebar should NOT block globe clicks in the empty space */
+.globe-overlay .dashboard-content {
+    pointer-events: none;
+}
+
+.globe-overlay .alert-sidebar {
+    pointer-events: auto;
+}
+
+.globe-overlay .stats-bar {
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .page-container {
+        padding: var(--space-md);
+    }
+
+    .globe-overlay {
+        padding: var(--space-sm);
+    }
+}

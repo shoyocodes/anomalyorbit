@@ -1,0 +1,83 @@
+.about-page {
+    padding-bottom: var(--space-xl);
+}
+
+.about-header {
+    padding: var(--space-xl) 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+}
+
+.grid-span-2 {
+    grid-column: span 2;
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.risk-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(6, 10, 20, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.25s ease;
+}
+
+.risk-card.normal {
+    border-top: 3px solid var(--color-green);
+}
+
+.risk-card.watch {
+    border-top: 3px solid var(--color-amber);
+}
+
+.risk-card.critical {
+    border-top: 3px solid var(--color-red);
+}
+
+.risk-card:hover {
+    transform: translateY(-4px);
+    background: rgba(16, 24, 42, 0.6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.casestudy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.casestudy-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(6, 10, 20, 0.4);
+    border-left: 3px solid var(--color-cyan);
+    transition: all 0.25s ease;
+}
+
+.casestudy-card:hover {
+    background: rgba(16, 24, 42, 0.6);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-span-2 {
+        grid-column: span 1;
+    }
+
+    .risk-grid,
+    .casestudy-grid {
+        grid-template-columns: 1fr;
+    }
+}

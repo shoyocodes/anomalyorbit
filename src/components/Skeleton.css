@@ -1,0 +1,50 @@
+.skeleton-line {
+    background: linear-gradient(90deg, rgba(56, 78, 112, 0.15) 25%, rgba(56, 78, 112, 0.3) 50%, rgba(56, 78, 112, 0.15) 75%);
+    background-size: 200% 100%;
+    border-radius: 4px;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-card {
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.skeleton-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.skeleton-table {
+    overflow: hidden;
+}
+
+.skeleton-table-header {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(6, 10, 20, 0.5);
+}
+
+.skeleton-table-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(56, 78, 112, 0.1);
+}
